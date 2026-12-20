@@ -1,0 +1,16 @@
+{
+  "model": "zero",
+  "mae": 0.01661466124230401,
+  "rmse": 0.026270585499777923,
+  "dir_acc": 0.0,
+  "n": 180,
+  "period": ["2026-06-23 00:00:00+00:00", "2026-12-19 00:00:00+00:00"],
+  "baseline_always_down_mae": 0.017429419603370508,
+  "baseline_always_down_dir": 0.5,
+  "baseline_always_up_mae": 0.01752001258461272,
+  "baseline_always_up_dir": 0.5,
+  "baseline_zero_mae": 0.01661466124230401,
+  "baseline_zero_dir": 0.0,
+  "baseline_prev_ret_mae": 0.02372914373291802,
+  "baseline_prev_ret_dir": 0.43333333333333335
+}

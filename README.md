@@ -1,59 +1,25 @@
-# BTC Quant Autonomous (v0.1)
+# BTC Quant Autonomous (v0.2 research)
 
-Autonomous research system for 24-hour Bitcoin price forecasting.
+Long-horizon research system for **24-hour BTC forecast quality**, not a trading bot.
 
-## What works today
+## Audit conclusions (binding)
 
-- **Data pipeline**: Kraken public OHLC (hourly + daily), quality checks, CSV storage.
-- **Feature engineering**: RSI, MACD, ATR, momentum, volume ratios, multi-horizon returns, simple regime flags. Strictly causal (no look-ahead).
-- **Models**: Ridge, RandomForest, HistGradientBoosting. Walk-forward expanding-window validation. Auto-selects best by directional accuracy (primary) and MAE.
-- **Forecast engine**: 24h expected price, range, directional probabilities, regime, factors, uncertainty.
-- **Persistence**: forecasts/ and metrics/ JSON history; model artifacts via joblib.
-- **Live quote**: Kraken ticker (+ eToro connector available in Grok).
+Independent validation on the short hourly window showed **RandomForest did not beat always-down** on MAE/dir_acc. This release implements stricter validation and **allows the system to select a baseline** when ML has no confirmed edge.
 
-## Quick start
+## Data
 
-```bash
-pip install -r requirements.txt
-PYTHONPATH=src python scripts/run_forecast.py
-```
+| Source | File | Span | Rows |
+|--------|------|------|------|
+| Coinbase Exchange public candles | `data/btc_daily_coinbase.csv` | 2016-01-01 → 2026-12-20 | 4007 daily |
+| Metadata + SHA256 | `data/btc_daily_coinbase.meta.json` | fetched 2026-12-20 | |
+| Kraken hourly (short) | `data/btc_hourly.csv` | ~30 days | 721 |
 
-## Structure
+## Validation
 
-```
-src/
-  data_pipeline.py   # fetch + QC
-  features.py        # indicators + matrix
-  models.py          # train / walk-forward / select
-  forecast_engine.py # end-to-end cycle + history
-scripts/run_forecast.py
-tests/test_pipeline.py
-data/                # CSV caches
-models/              # joblib + meta
-forecasts/           # timestamped JSON
-metrics/             # validation snapshots
-```
+Purged expanding walk-forward with embargo; non-overlapping daily targets; temporal hold-out (180d); baselines always-up/down/zero/prev_ret; metrics by regime.
 
-## Validation (first real run, 2026-12-20)
+**Selected policy on research window:** `zero` — No confirmed ML edge.
 
-- Source: Kraken XBTUSD hourly, 721 bars (~30d)
-- Samples after features: 646
-- Walk-forward (5 folds):
-  - RandomForest: dir_acc ≈ 0.571, MAE ≈ 0.0476 (log-return)
-  - HistGB: dir_acc ≈ 0.560
-  - Ridge: dir_acc ≈ 0.454
-- Selected: **random_forest**
+Hold-out: zero MAE 0.0166; ML not selected.
 
-Directional accuracy modestly above 50% on a short, high-vol window. Treat as research signal, not production edge.
-
-## Limitations
-
-- ~30 days of hourly history from free Kraken endpoint (longer history requires pagination or paid feeds).
-- No XGBoost/LightGBM in default env (HistGB is the gradient-boosting option).
-- Probability calibration is Gaussian heuristic, not isotonic/platt on held-out.
-- No persistent scheduled runner inside pure serverless free tiers; Grok Automations or external cron recommended.
-- Vercel: suitable for lightweight API serving of latest forecast JSON; heavy retrain should stay offline/cron.
-
-## License
-
-Research / educational. Not financial advice. No trading automation included.
+Probabilities remain **uncalibrated** heuristics until enough mature forecasts exist.

@@ -1,0 +1,11 @@
+{
+  "source": "coinbase_exchange_public",
+  "endpoint": "https://api.exchange.coinbase.com/products/BTC-USD/candles",
+  "granularity": 86400,
+  "fetched_at_utc": "2026-12-20T07:29:26.668470+00:00",
+  "rows": 4007,
+  "first_ts": "2016-01-01T00:00:00+00:00",
+  "last_ts": "2026-12-20T00:00:00+00:00",
+  "sha256": "aa46fd10369c56249a53a2bee9bf8a671f9fe6f897820e5b494eb66ea5f2b190",
+  "file": "data/btc_daily_coinbase.csv"
+}

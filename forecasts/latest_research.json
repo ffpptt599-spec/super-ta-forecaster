@@ -1,0 +1,11 @@
+{
+  "timestamp_utc": "2026-12-20T07:32:36Z",
+  "current_price": null,
+  "model_name": "zero",
+  "ml_confirmed_edge": false,
+  "selection_reason": "No confirmed ML edge; prefer baseline zero",
+  "probability_method": "gaussian_heuristic_not_calibrated",
+  "uncertainty": "high",
+  "data_source_history": "coinbase_daily_2016_2026",
+  "status": "pending"
+}
