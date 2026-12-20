@@ -1,0 +1,25 @@
+{
+  "selected_model": "zero",
+  "selection_reason": "No confirmed ML edge; prefer baseline zero",
+  "ml_confirmed_edge": false,
+  "aggregate": {
+    "zero": {"mae": 0.0253, "rmse": 0.0408, "dir_acc": 0.0, "sign_balanced_acc": 0.0, "n": 2720},
+    "ridge": {"mae": 0.0254, "dir_acc": 0.510, "sign_balanced_acc": 0.506, "n": 2720},
+    "always_up": {"mae": 0.0256, "dir_acc": 0.514, "n": 2720},
+    "random_forest": {"mae": 0.0259, "dir_acc": 0.489, "sign_balanced_acc": 0.483, "n": 2720},
+    "always_down": {"mae": 0.0260, "dir_acc": 0.486, "n": 2720},
+    "hist_gb": {"mae": 0.0269, "dir_acc": 0.490, "n": 2720},
+    "prev_ret": {"mae": 0.0386, "dir_acc": 0.463, "n": 2720}
+  },
+  "by_regime_rf_dir": {
+    "bearish|high_vol": 0.502,
+    "bearish|low_vol": 0.435,
+    "bullish|high_vol": 0.503,
+    "bullish|low_vol": 0.504,
+    "sideways|high_vol": 0.514,
+    "sideways|low_vol": 0.494
+  },
+  "config": {"n_splits": 6, "min_train": 500, "embargo": 1, "horizon": 1, "n_oos": 2720},
+  "holdout": {"model": "zero", "mae": 0.0166, "dir_acc": 0.0, "n": 180, "period": ["2026-06-23", "2026-12-19"]},
+  "data": {"source": "coinbase_daily", "rows": 4007, "span": "2016-01-01..2026-12-20"}
+}
