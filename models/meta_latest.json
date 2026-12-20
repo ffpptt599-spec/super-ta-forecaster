@@ -1,0 +1,12 @@
+{
+  "best_model": "random_forest",
+  "trained_at": "2026-12-20T07:05:55.000000+00:00",
+  "n_samples": 646,
+  "features": ["ret_1", "ret_4", "ret_12", "ret_24", "mom_12", "mom_24", "mom_48", "rsi_14", "rsi_7", "macd", "macd_signal", "macd_hist", "atr_pct", "vol_24", "vol_72", "vol_ratio", "vol_z", "dist_sma20", "dist_sma50", "sma_cross", "regime_vol", "regime_trend", "hl_range", "close_pos"],
+  "comparison": {
+    "ridge": {"mae_mean": 0.05324, "dir_acc_mean": 0.4539, "score": 0.4486},
+    "random_forest": {"mae_mean": 0.04755, "dir_acc_mean": 0.5708, "score": 0.5660},
+    "hist_gb": {"mae_mean": 0.04923, "dir_acc_mean": 0.5596, "score": 0.5546}
+  },
+  "selection_metric": "dir_acc - 0.1*mae (walk-forward)"
+}

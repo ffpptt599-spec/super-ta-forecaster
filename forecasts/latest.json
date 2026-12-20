@@ -1,0 +1,31 @@
+{
+  "timestamp_utc": "2026-12-20T07:05:55.886004+00:00",
+  "analysis_time_utc": "2026-12-20T07:05:55.842621+00:00",
+  "current_price": 46423.7,
+  "price_source": "kraken",
+  "forecast_price_24h": 45821.85,
+  "expected_return_log": -0.013049,
+  "expected_return_pct": -1.296,
+  "range_low": 44354.54,
+  "range_high": 47337.7,
+  "prob_up": 0.344,
+  "prob_down": 0.656,
+  "volatility_estimate": 0.03255,
+  "market_regime": "low_vol_bull",
+  "main_factors": [
+    "RSI overbought",
+    "MACD histogram positive",
+    "SMA trend supportive",
+    "Recent 24h realized vol ~0.0066"
+  ],
+  "uncertainty": "high",
+  "model_name": "random_forest",
+  "model_quality": {
+    "dir_acc_walkforward": 0.5707865168539327,
+    "mae_walkforward": 0.047550704696874294,
+    "selection": "dir_acc - 0.1*mae (walk-forward)",
+    "n_samples_train": 646
+  },
+  "horizon_hours": 24,
+  "version": "0.1.0"
+}
